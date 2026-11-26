@@ -8,6 +8,8 @@ whitespace, no trailing newline, valid UTF-8.
 
 import os
 
+# The excuse itself: 126 characters, safely inside the 1-200 gate, with the
+# em-dash doing the comic timing (a pause before the calendar's betrayal).
 ENTRY = (
     "Sorry, I can't make it \u2014 my calendar already declined this meeting "
     "on my behalf. It knows me better than I do, and it's right."
@@ -20,7 +22,10 @@ def main() -> None:
     # Gate checks on the entry before writing.
     assert isinstance(ENTRY, str)
     assert 1 <= len(ENTRY) <= 200, f"entry is {len(ENTRY)} chars, must be 1-200"
-    assert "\n" not in ENTRY and "\r" not in ENTRY, "entry must be exactly one line"
+    assert "\n" not in ENTRY and "\r" not in ENTRY, (
+        "entry must be exactly one line: a newline would split the excuse "
+        "and fail the competition gate"
+    )
     assert ENTRY == ENTRY.strip(), "entry must have no leading/trailing whitespace"
     assert ENTRY.strip(), "entry must not be only whitespace"
 
